@@ -51,8 +51,5 @@ writeFileSync(new URL('../briefs/index.html', import.meta.url), withSide('briefs
 <section><h3>Tall videos and images</h3><p>Keep words, logos and faces out of the top ${SAFE.top}%, the bottom ${SAFE.bottom}% and ${SAFE.side}% at each side. Buttons and account names cover those areas.</p><p>Use original sound, or music cleared for ads.</p></section>
 <section><h3>Look and honesty</h3>${li(['Headlines in Bricolage Grotesque, on photos of real coffee', 'One idea per ad, readable on a phone at arm\'s length', 'No made-up reviews, ratings or awards', "No AI people or products shown as real"])}</section></div>
 <div class="briefs" id="all">${list.map(card).join('\n')}</div>
-<h2>Before you <em>send it</em></h2><div class="three"><section><h3>Check your own work</h3>${li(['Can you get the idea in two seconds, on a phone?', 'Do the words match this brief exactly?', 'Are the sizes and file names right?'])}</section>
-<section><h3>How feedback works</h3>${li(['You get one set of notes, from one person', 'Notes come back the same day', 'Two rounds. If it needs a third, we talk'])}</section>
-<section><h3>After it runs</h3>${li(['You see the results every week', 'Few people stop: new opening', "They stop but don't click: new message", "They click but don't buy: we fix the page first"])}</section></div>
-</main><script src="briefs.js"></script></body></html>`, [['due', "What's due", "What's due"], ['needs', 'What we need first', 'What we need'], ['shoots', 'Three shoots', 'Three shoots'], ['rules', 'Rules for every ad', 'Rules for'], ['all', 'The ten briefs'], ['send', 'Before you send it', 'Before you']]));
+</main><script src="briefs.js"></script></body></html>`, [['due', "What's due", "What's due"], ['needs', 'What we need first', 'What we need'], ['shoots', 'Three shoots', 'Three shoots'], ['rules', 'Rules for every ad', 'Rules for'], ['all', 'The ten briefs']]));
 console.log('briefs built:', list.length, 'ads,', total, 'files');
