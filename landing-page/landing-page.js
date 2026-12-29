@@ -19,7 +19,7 @@ if (typeof document !== 'undefined') (() => {
   document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => add(b.dataset.add, 'One-off order', +b.dataset.price));
   const draw = () => {
     const size = +val('size'), sub = val('plan') === 'sub', once = L.price[size] * (1 - L.once), each = L.price[size] * (1 - L.sub), now = sub ? each : once, shots = Math.floor(size / L.dose);
-    $('#pOnce').textContent = money(once); $('#pSub').textContent = money(each); $('#pBtn').textContent = money(now);
+    $('#pOnce').textContent = money(once); $('#pSub').textContent = money(each); $('#pBtn').textContent = money(now); $('#pick').textContent = `${size === 250 ? '250g' : '1kg'}${sub ? ' subscription' : ''}, ${money(now)}`;
     $('#cups').textContent = `About ${shots} double shots, or ${money(now / shots)} each`; $('#subInfo').hidden = !sub; post();
   };
   $('#buy').onchange = draw; draw();
@@ -46,7 +46,7 @@ if (typeof document !== 'undefined') (() => {
     v.onplay = v.onpause = label; b.onclick = () => { want = v.paused; want ? v.play().catch(label) : v.pause(); };
     new IntersectionObserver(([e]) => { if (e.isIntersecting && want) v.play().catch(label); else if (!e.isIntersecting) v.pause(); }, {threshold: .25}).observe(c);
   });
-  // The phone bar only shows when no other buy button is on screen.
+  // The sticky bar only shows when no other buy button is on screen.
   const seen = new Set(), look = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting && (e.target.tagName !== 'BUTTON' || e.intersectionRatio > .95) ? seen.add(e.target) : seen.delete(e.target)); sticky.classList.toggle('on', !seen.size); }, {threshold: [0, .96]});
   ['#buy button', '.end'].forEach(s => look.observe($(s)));
 })();

@@ -73,7 +73,7 @@ writeFileSync(new URL('../landing-page/index.html', import.meta.url), `<!DOCTYPE
 <link rel="stylesheet" href="../assets/lowtide.css"><link rel="stylesheet" href="landing-page.css"></head><body>
 <div class="review"><p><b>Example page.</b> Low Tide is made up, so the photos, prices, reviews and coffee details are examples.</p><div><a href="../competitors/index.html">Competitors</a><a href="../deck/index.html#10">Deck</a></div></div>
 <main>${page}</main>
-<div class="sticky"><span>House Blend<small>15% off your first order</small></span><a href="#buy">Choose yours</a></div>
+<div class="sticky"><div><span>House Blend<small id="pick">250g, ${money(PRICE[250] * (1 - E.firstOrderDiscount))}</small></span><a href="#buy">Add to cart</a></div></div>
 <dialog id="cart" aria-labelledby="cartH"><div class="cartTop"><h2 id="cartH">Your cart</h2><button id="cartX" aria-label="Close cart">✕</button></div><div id="items"></div><p id="free"></p><i class="bar"><u id="freeBar"></u></i><p class="tot"><span>Total before delivery</span><b id="tot"></b></p><button id="checkout">Checkout</button><p id="msg" role="status"></p></dialog>
 <script>window.LP = ${JSON.stringify({price: PRICE, once: E.firstOrderDiscount, sub: E.subscriberDiscount, dose: 18, free: 70})}</script><script src="landing-page.js"></script></body></html>`);
 console.log('landing page built');
