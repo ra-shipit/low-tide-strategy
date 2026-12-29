@@ -7,9 +7,7 @@ window.deliveryZone = pc => {
   return {cost: 11, days: '3 to 8'};
 };
 if (typeof document !== 'undefined') (() => {
-  const zone = window.deliveryZone, $ = s => document.querySelector(s), notes = $('#notes'), msg = $('#msg'), sticky = $('.sticky'), L = window.LP, money = v => '$' + v.toFixed(2).replace('.00', ''), val = n => $(`[name=${n}]:checked`).value;
-  notes.onclick = () => { const on = document.body.classList.toggle('notes'); notes.setAttribute('aria-pressed', on); notes.textContent = on ? 'Hide the notes' : "Show why it's built this way"; };
-  $('#toTest').onclick = () => { if (!document.body.classList.contains('notes')) notes.click(); };
+  const zone = window.deliveryZone, $ = s => document.querySelector(s), msg = $('#msg'), sticky = $('.sticky'), L = window.LP, money = v => '$' + v.toFixed(2).replace('.00', ''), val = n => $(`[name=${n}]:checked`).value;
   document.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { const i = $('#main img'), s = $('#main source'); i.src = `../assets/images/${b.dataset.shot}.webp`; i.alt = b.dataset.alt; if (s) s.srcset = b.dataset.shot === 'house-blend' ? '../assets/images/house-blend-wide.webp' : i.src; document.querySelectorAll('[data-shot]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   const cart = [], dlg = $('#cart');
   const post = () => { const v = $('#pc').value.trim(), z = zone(v), o = $('#pcOut'), t = price(); o.textContent = v.length < 4 ? '' : !z ? 'Please check that postcode.' : t >= L.free ? `Free, in ${z.days} business days` : `${money(z.cost)}, in ${z.days} business days`; };
@@ -27,9 +25,28 @@ if (typeof document !== 'undefined') (() => {
   $('#buy').onchange = draw; draw();
   $('#pc').oninput = post;
   $('#buy').onsubmit = e => { e.preventDefault(); const g = $('[name=grind]:checked').nextElementSibling.textContent; add('House Blend', `${val('size') === '250' ? '250g' : '1kg'}, ${g.toLowerCase()}, ${val('plan') === 'sub' ? 'subscription' : 'one-off'}`, price()); };
-  const FIX = {sour: 'The water ran through too fast. Grind a little finer and aim for closer to 30 seconds.', bitter: 'The water took too long. Grind a little coarser, or stop the shot a few seconds sooner.', weak: "Check you're using the full 18g, then grind a little finer.", good: 'Write down your grind setting and keep it for the next bag.'};
-  document.querySelectorAll('[data-t]').forEach(b => { b.setAttribute('aria-pressed', false); b.onclick = () => { document.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#fix').textContent = FIX[b.dataset.t]; }; });
-  // The phone bar only shows when no other buy button or the test plan is on screen.
+  // Brew guide: one tab per method, and the taste helper answers for the method that is open.
+  const FIX = {
+    espresso: {sour: 'The water ran through too fast. Grind a little finer and aim for closer to 30 seconds.', bitter: 'The water took too long. Grind a little coarser, or stop the shot a few seconds sooner.', weak: "Check you're using the full 18g, then grind a little finer.", good: 'Write down your grind setting and keep it for the next bag.'},
+    stovetop: {sour: 'Grind a little finer, so the water picks up more flavour on the way through.', bitter: 'Take it off the heat sooner, as soon as it starts to gurgle. If it is still bitter, grind a little coarser.', weak: 'Fill the basket right to the top and level it off, then grind a little finer.', good: 'Write down your grind setting and keep it for the next bag.'},
+    plunger: {sour: 'Give it another minute before you press, or grind a little finer.', bitter: 'Grind a little coarser, and pour it all out once you press so it stops brewing.', weak: 'Add another 5g of coffee and keep the water the same.', good: 'Write down how much coffee you used and keep it for the next bag.'}
+  };
+  let way = 'espresso', felt = '';
+  const tabs = [...document.querySelectorAll('[role=tab]')], tastes = document.querySelectorAll('[data-t]');
+  const tell = () => { tastes.forEach(x => x.setAttribute('aria-pressed', x.dataset.t === felt)); $('#helper').hidden = !FIX[way]; $('#fix').textContent = felt && FIX[way] ? FIX[way][felt] : "Pick one and we'll tell you what to change."; };
+  const open = t => { way = t.id.slice(2); tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#p-' + x.id.slice(2)).hidden = !on; }); tell(); };
+  tabs.forEach((t, i) => { t.onclick = () => open(t); t.onkeydown = e => { const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key]; if (n === undefined) return; e.preventDefault(); const to = tabs[(n + tabs.length) % tabs.length]; open(to); to.focus(); }; });
+  tastes.forEach(b => b.onclick = () => { felt = b.dataset.t; tell(); }); tell();
+  document.querySelectorAll('[name=grind]').forEach(r => r.addEventListener('change', () => open($('#t-' + (r.value === 'whole' ? 'espresso' : r.value)))));
+  // Videos load and play only while on screen. They stay paused if the visitor pauses them or prefers less motion.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.clip').forEach(c => {
+    const v = c.querySelector('video'), b = c.querySelector('button'); let want = !still;
+    const label = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
+    v.onplay = v.onpause = label; b.onclick = () => { want = v.paused; want ? v.play().catch(label) : v.pause(); };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && want) v.play().catch(label); else if (!e.isIntersecting) v.pause(); }, {threshold: .25}).observe(c);
+  });
+  // The phone bar only shows when no other buy button is on screen.
   const seen = new Set(), look = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting && (e.target.tagName !== 'BUTTON' || e.intersectionRatio > .95) ? seen.add(e.target) : seen.delete(e.target)); sticky.classList.toggle('on', !seen.size); }, {threshold: [0, .96]});
-  ['#buy button', '.end', '#test'].forEach(s => look.observe($(s)));
+  ['#buy button', '.end'].forEach(s => look.observe($(s)));
 })();

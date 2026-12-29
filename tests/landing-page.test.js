@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 const html = readFileSync(new URL('../landing-page/index.html', import.meta.url), 'utf8'), main = html.split('<main>')[1].split('</main>')[0];
-const text = main.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<aside[\s\S]*?<\/aside>/g, '').replace(/<[^>]+>/g, ' ');
+const text = main.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ');
 test('the page says it is an example, and so do the reviews', () => {
-  assert.match(html, /<b>Example page\.<\/b> Low Tide is made up, so the photos, prices and reviews are examples/); assert.match(main, /id="reviews"[\s\S]{0,140}Example reviews/);
+  assert.match(html, /<b>Example page\.<\/b> Low Tide is made up, so the photos, prices, reviews and coffee details are examples/); assert.match(main, /id="reviews"[\s\S]{0,140}Example reviews/);
   assert.doesNotMatch(text, /verified|award|certified|organic|fair ?trade/i);
 });
 test('the star rating matches its own breakdown', () => {
@@ -22,3 +22,12 @@ test('headline matches the ad in the deck', () => {
   const deck = readFileSync(new URL('../deck/index.html', import.meta.url), 'utf8'), h = main.match(/<h1>(.*?)<\/h1>/)[1]; assert.ok(deck.replaceAll('<br>', ' ').includes(h));
 });
 test('no dashes or broken values', () => assert.doesNotMatch(html.replace(/<[^>]+>/g, ' '), /[–—]|NaN|undefined/));
+test('the blend adds up to 100%, and the first review is labelled too', () => {
+  const o = [...main.split('class="origins"')[1].split('</ul>')[0].matchAll(/<b>(\d+)%<\/b>/g)].map(m => +m[1]); assert.equal(o.length, 3); assert.equal(o.reduce((a, v) => a + v), 100);
+  assert.match(main, /class="quote"[\s\S]{0,420}Example review</);
+});
+test('every photo and video on the page is in the project, and none is left out of the live site', () => {
+  const skip = existsSync(new URL('../.git/info/exclude', import.meta.url)) ? readFileSync(new URL('../.git/info/exclude', import.meta.url), 'utf8') : '';
+  for (const f of new Set([...html.matchAll(/\.\.\/(assets\/(?:images|video)\/[\w-]+\.\w+)/g)].map(m => m[1]))) { assert.ok(existsSync(new URL('../' + f, import.meta.url)), f); assert.ok(!skip.includes(f), f + ' is excluded'); }
+});
+test('no leftover notes or test plan', () => assert.doesNotMatch(html, /built this way|Test plan|class="ex"|id="test"/));
