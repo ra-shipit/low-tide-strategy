@@ -39,7 +39,7 @@ const page = `
 <p class="cups" id="cups">About 13 double shots, or $1.44 each</p></form>
 <ul class="trust">${TRUST.map(([t, d]) => `<li>${ico(d)}<span>${t}</span></li>`).join('')}</ul>
 <ul class="ticks"><li><b>Delivery:</b> from $7, or free over $70<span class="post"><label for="pc">Your postcode</label><input id="pc" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="e.g. 3000"><output id="pcOut" for="pc"></output></span></li><li><b>Pay with:</b> Shop Pay, Apple Pay or Google Pay</li></ul>
-<figure class="quote">${stars(5)}<blockquote>Our first bag was gone in nine days. The flat whites at home finally taste like the ones we used to go out for.</blockquote><figcaption>Sam, NSW <span class="tag">Example review</span></figcaption></figure>
+<figure class="quote">${stars(5)}<blockquote>Our first bag was gone in nine days. The flat whites at home finally taste like the ones we used to go out for.</blockquote><figcaption>Sam, NSW <span class="tag">Example review</span></figcaption><a class="more" href="#reviews">Read more reviews</a></figure>
 </div></section>
 <section class="why"><h2>Your machine can only work with what you put in it</h2><p class="lead">You bought a good machine to make better coffee at home. Here's what changes when the beans are good too.</p>
 <div class="cards">${WHY.map(([f, alt, w, t, h, x]) => `<article>${lazy(f, alt, w, t)}<h3>${h}</h3><p>${x}</p></article>`).join('')}</div></section>
