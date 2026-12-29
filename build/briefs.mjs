@@ -20,14 +20,18 @@ const words = a => a.cards ? `<ol>${a.cards.map(c => `<li><b>${c.big}</b>${c.sma
   : `<p><b>${a.line.join(' ')}</b></p>${a.id === 'themselves' ? '<p>Switch to compostable</p>' : ''}`;
 const copyBlock = (label, text) => `<div class="copy"><div><small>${label}</small><p>${text.replace(/\n/g, '<br>')}</p></div><button data-copy="${esc(text)}" aria-label="Copy ${label.toLowerCase()}">Copy</button></div>`;
 const meta = a => [copyBlock('Main text', a.text.join('\n')), ...(a.cards ? a.cards.map((c, i) => copyBlock(`Headline, card ${i + 1}`, c.head)) : a.head ? [copyBlock('Headline', a.head)] : []), a.desc ? copyBlock('Description', a.desc) : '', copyBlock('Button', a.cta)].join('');
+// Each brief is handed over on its own, so it carries its own sizes. Only the ones that ad needs.
+const sizesFor = a => [...new Set(filesFor(a, B[a.id]).map(f => f.size))];
+const useFor = (a, s) => a.cards ? `All ${a.cards.length} cards` : a.type === 'collection' ? 'The cover image' : a.type === 'catalogue' ? 'The frame' : a.shots ? 'Reels and Stories, for both videos and the cover image' : s.use;
+const sizes = a => `<ul>${sizesFor(a).map(s => `<li><b>${s.ratio}</b>, ${s.px}. ${useFor(a, s)}</li>`).join('')}</ul>${sizesFor(a).includes(SIZES.tall) ? `<p>On the 9:16, keep words, logos and faces out of the top ${SAFE.top}%, the bottom ${SAFE.bottom}% and ${SAFE.side}% at each side.</p>` : ''}`;
 const card = a => { const b = B[a.id], idea = IDEAS.find(i => i.ads.includes(a)), r = refs(a);
   return `<article class="brief" id="${a.id}"><header><div><p class="meta">${idea.product} · ${a.format}</p><h2>${title(a)}</h2><p class="one">${b.one}</p></div>
-<dl><div><dt>Who makes it</dt><dd>${b.who}</dd></div>${b.film ? `<div><dt>Filmed by</dt><dd>${b.film}</dd></div>` : ''}<div><dt>First draft</dt><dd>${b.draft}</dd></div><div><dt>Final files</dt><dd>${b.final}</dd></div><div><dt>Goes live</dt><dd>${live(a)}</dd></div></dl></header>
+<dl><div><dt>Who makes it</dt><dd>${b.who}</dd></div>${b.film ? `<div><dt>Filmed by</dt><dd>${b.film}</dd></div>` : ''}<div><dt>${sizesFor(a).length > 1 ? 'Sizes' : 'Size'}</dt><dd>${sizesFor(a).map(s => s.ratio).join(' and ')}</dd></div><div><dt>First draft</dt><dd>${b.draft}</dd></div><div><dt>Final files</dt><dd>${b.final}</dd></div><div><dt>Goes live</dt><dd>${live(a)}</dd></div></dl></header>
 ${r.length ? `<div class="refs">${r.join('')}</div><p class="fine">These show the idea, not the layout. <a href="../ads/index.html#${a.id}">See it as an ad</a></p>` : ''}
 <div class="cols"><section><h3>Who it's for</h3><p><b>${idea.who}.</b> ${idea.truth}</p></section>
 <section><h3>${a.shots ? `Shots and captions` : 'Words on the picture'}</h3>${b.length ? `<p>${b.length}, tall. It has to make sense with the sound off.</p>` : ''}${words(a)}${b.spare ? `<p>Film two spare openings, so we can change the start without a reshoot: ${b.spare.map(s => `"${s}"`).join(' and ')}</p>` : ''}</section>
 <section><h3>Must have</h3>${li(b.must)}<h3>Leave out</h3>${li(b.not)}</section>
-<section><h3>Photos and footage</h3><p>${b.asset}.</p><h3>Files to deliver</h3><ul class="files">${filesFor(a, b).map(f => `<li><code>${f.name}</code><small>${f.size.px}</small></li>`).join('')}</ul></section></div>
+<section><h3>Photos and footage</h3><p>${b.asset}.</p><h3>${sizesFor(a).length > 1 ? 'Sizes' : 'Size'}</h3>${sizes(a)}<h3>Files to deliver</h3><ul class="files">${filesFor(a, b).map(f => `<li><code>${f.name}</code><small>${f.size.px}</small></li>`).join('')}</ul></section></div>
 <div class="ask"><b>Answer needed from ${a.id === 'blind' ? 'the creator' : 'Low Tide'}: ${b.due.toLowerCase().startsWith('on') ? 'on the day' : 'by ' + b.due}</b><p>${b.ask}</p><p>If the answer is no or unclear: ${b.no}</p></div>
 ${a.quote ? '' : `<details><summary>Text for Ads Manager (for the media buyer)</summary><div class="copies">${meta(a)}</div></details>`}</article>`; };
 mkdirSync(new URL('../briefs/', import.meta.url), {recursive: true});
