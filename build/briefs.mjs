@@ -45,7 +45,7 @@ writeFileSync(new URL('../briefs/index.html', import.meta.url), withSide('briefs
 <section><h3>If something clashes</h3>${li(['For the words, this brief wins', "For facts, Low Tide's written answer wins", 'Still stuck? Ask Rahil the same day'])}</section></div>
 <h2>What's due, <em>and when</em></h2>${table(['Ad', 'Format', 'Who', 'First draft', 'Final files', 'Goes live', 'Files'], list.map(a => [`<a href="#${a.id}">${title(a)}</a>`, a.format, B[a.id].who, B[a.id].draft, B[a.id].final, live(a), filesFor(a, B[a.id]).length]), 'due')}
 <p class="fine">${total} files in all. The eight test ads share $12,000 of ad spend. The product frame and the review use the retargeting budget. Until they are ready, the current retargeting ads keep running.</p>
-<h2>What we need <em>before we start</em></h2><p class="fine top">Low Tide is made up, so there is no real asset folder. The photos here are stand-ins from <a href="https://unsplash.com/license">Unsplash</a>, and the House Blend bag is our own 3D image.</p>${table(['What', 'From', 'Due'], NEEDS)}
+<h2>What we need <em>before we start</em></h2>${table(['What', 'From', 'Due'], NEEDS)}
 <h2>Three shoots <em>cover all of it</em></h2>${table(['When', 'Shoot', 'What to get', 'Used in'], SHOOTS)}
 <h2>Rules for <em>every ad</em></h2><div class="three"><section><h3>Sizes</h3><ul>${Object.values(SIZES).map(s => `<li><a href="${s.src}">${s.ratio}</a>, ${s.px}. ${s.use}</li>`).join('')}</ul></section>
 <section><h3>Tall videos and images</h3><p>Keep words, logos and faces out of the top ${SAFE.top}%, the bottom ${SAFE.bottom}% and ${SAFE.side}% at each side. Buttons and account names cover those areas.</p><p>Use original sound, or music cleared for ads.</p></section>
