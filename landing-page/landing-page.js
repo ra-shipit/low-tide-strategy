@@ -48,5 +48,5 @@ if (typeof document !== 'undefined') (() => {
   });
   // The sticky bar only shows when no other buy button is on screen.
   const seen = new Set(), look = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting && (e.target.tagName !== 'BUTTON' || e.intersectionRatio > .95) ? seen.add(e.target) : seen.delete(e.target)); sticky.classList.toggle('on', !seen.size); }, {threshold: [0, .96]});
-  ['#buy button', '.end'].forEach(s => look.observe($(s)));
+  ['#buy button', '.end', 'footer'].forEach(s => look.observe($(s)));
 })();
