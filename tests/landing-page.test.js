@@ -31,3 +31,4 @@ test('every photo and video on the page is in the project, and none is left out 
   for (const f of new Set([...html.matchAll(/\.\.\/(assets\/(?:images|video)\/[\w-]+\.\w+)/g)].map(m => m[1]))) { assert.ok(existsSync(new URL('../' + f, import.meta.url)), f); assert.ok(!skip.includes(f), f + ' is excluded'); }
 });
 test('no leftover notes or test plan', () => assert.doesNotMatch(html, /built this way|Test plan|class="ex"|id="test"/));
+test('design and script files carry a version, so an old saved copy cannot break the layout', () => assert.equal([...html.matchAll(/(lowtide\.css|landing-page\.css|landing-page\.js)\?v=[0-9a-f]{8}"/g)].length, 3));

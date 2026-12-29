@@ -1,5 +1,8 @@
 // Builds landing-page/index.html, the example for website test 2. A mock product page. Photos, prices, reviews and coffee details are examples, and the page says so.
+import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
+// Adds a code to each design and script link that changes with the file, so a browser never mixes a new page with an old copy.
+const fresh = f => f + '?v=' + createHash('sha1').update(readFileSync(new URL('../landing-page/' + f, import.meta.url))).digest('hex').slice(0, 8);
 const b = JSON.parse(readFileSync(new URL('../data/brief.json', import.meta.url))), E = b.economics;
 const PRICE = {250: 22, 1000: 66}, money = v => '$' + v.toFixed(2).replace('.00', '');
 const taster = E.tasterPackPrice;
@@ -43,16 +46,16 @@ const page = `
 </div></section>
 <section class="why"><h2>Your machine can only work with what you put in it</h2><p class="lead">You bought a good machine to make better coffee at home. Here's what changes when the beans are good too.</p>
 <div class="cards">${WHY.map(([f, alt, w, t, h, x]) => `<article>${lazy(f, alt, w, t)}<h3>${h}</h3><p>${x}</p></article>`).join('')}</div></section>
-<section class="pair"><h2>A coffee you'll want every morning</h2>
-<article>${lazy('photo-mugs', 'Bright blue mugs of coffee with golden foam on top', 720, 1280)}<h3>What it tastes like</h3><p class="big3">Rich and smooth, not smoky</p><p>Milk chocolate first, then toasted nuts, with a caramel finish. It's a medium-dark roast with a full body.</p></article>
-<article>${clip('latte-pour', 'Milk being poured into a green cup to make latte art', 720, 720)}<h3>How to drink it</h3><p class="big3">Flat white, latte, or black</p><p>Best as an espresso with milk, which is how we planned it. It makes a rich stovetop coffee and a smooth plunger too.</p></article></section>
-<section class="blend" id="story"><div class="blendIn"><div>${clip('falling-beans', 'Roasted coffee beans falling into a pile', 640, 720)}</div><div><h2>Three coffees, one good cup</h2><p class="lead">A coffee from one place can be lovely on its own, then get lost in milk. House Blend uses three, and each has a job.</p>
-<ul class="origins">${ORIGINS.map(([n, c, x]) => `<li><b>${n}%</b><div><h3>${c}</h3><p>${x}</p><i><u style="width:${n}%"></u></i></div></li>`).join('')}</ul></div></div>
-<div class="steps"><figure>${lazy('photo-cherries', 'A hand picking ripe red coffee cherries from a branch', 1080, 720)}<figcaption><h3>Picked when it's ripe</h3><p>Coffee starts as a small red fruit. Ripe fruit makes sweeter coffee, so that's what we buy.</p></figcaption></figure><figure>${lazy('photo-roaster', 'Roasted coffee beans dropping from a roaster into the cooling tray', 930, 620)}<figcaption><h3>Roasted every week</h3><p>We roast in small batches and stop before the beans turn smoky. Then we date the bag and send it out.</p></figcaption></figure></div></section>
-<section class="brew" id="brew"><h2>Get your first cup right</h2><p class="lead">Pick how you make your coffee and start with these numbers.</p>
+<section class="taste2"><h2>A coffee you'll want every morning</h2>
+<div class="pair"><article>${lazy('photo-mugs', 'Bright blue mugs of coffee with golden foam on top', 720, 1280)}<h3>What it tastes like</h3><p class="big3">Rich and smooth, not smoky</p><p>Milk chocolate first, then toasted nuts, with a caramel finish. It's a medium-dark roast with a full body.</p></article>
+<article>${clip('latte-pour', 'Milk being poured into a green cup to make latte art', 720, 720)}<h3>How to drink it</h3><p class="big3">Flat white, latte, or black</p><p>Best as an espresso with milk, which is how we planned it. It makes a rich stovetop coffee and a smooth plunger too.</p></article></div></section>
+<section class="soft brew" id="brew"><h2>Get your first cup right</h2><p class="lead">Pick how you make your coffee and start with these numbers.</p>
 <div class="tabs" role="tablist" aria-label="Ways to brew">${BREW.map(([k, n], j) => `<button role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${!j}"${j ? ' tabindex="-1"' : ''}>${n}</button>`).join('')}</div>
 ${BREW.map(([k, , f, tip], j) => `<div role="tabpanel" id="p-${k}" aria-labelledby="t-${k}" tabindex="0"${j ? ' hidden' : ''}><dl class="recipe">${f.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="tip">${tip}</p></div>`).join('')}
 <div id="helper"><h3>How did it taste?</h3><div class="tastes"><button data-t="sour">Sour or sharp</button><button data-t="bitter">Bitter or dry</button><button data-t="weak">Weak or watery</button><button data-t="good">Just right</button></div><p id="fix" role="status">Pick one and we'll tell you what to change.</p></div></section>
+<section class="blend" id="story"><div class="blendIn"><div>${clip('falling-beans', 'Roasted coffee beans falling into a pile', 640, 720)}</div><div><h2>Three coffees, one good cup</h2><p class="lead">A coffee from one place can be lovely on its own, then get lost in milk. House Blend uses three, and each has a job.</p>
+<ul class="origins">${ORIGINS.map(([n, c, x]) => `<li><b>${n}%</b><div><h3>${c}</h3><p>${x}</p><i><u style="width:${n}%"></u></i></div></li>`).join('')}</ul></div></div>
+<div class="steps"><figure>${lazy('photo-cherries', 'A hand picking ripe red coffee cherries from a branch', 1080, 720)}<figcaption><h3>Picked when it's ripe</h3><p>Coffee starts as a small red fruit. Ripe fruit makes sweeter coffee, so that's what we buy.</p></figcaption></figure><figure>${lazy('photo-roaster', 'Roasted coffee beans dropping from a roaster into the cooling tray', 930, 620)}<figcaption><h3>Roasted every week</h3><p>We roast in small batches and stop before the beans turn smoky. Then we date the bag and send it out.</p></figcaption></figure></div></section>
 <section class="soft" id="reviews"><div class="revHead"><h2>What people say after their first bag</h2><span class="tag">Example reviews</span></div>
 <div class="revSum"><div><b class="big">${avg}</b>${stars(avg)}<p>${total} reviews</p></div><ul>${[5, 4, 3, 2, 1].map(s => `<li><span>${s} star</span><i><u style="width:${COUNTS[s] / total * 100}%"></u></i><span>${COUNTS[s]}</span></li>`).join('')}</ul></div>
 <div class="reviews">${REVIEWS.map(([s, n, h, x]) => `<article>${stars(s)}<h3>${h}</h3><p>${x}</p><small>${n}</small></article>`).join('')}</div></section>
@@ -66,14 +69,14 @@ ${BREW.map(([k, , f, tip], j) => `<div role="tabpanel" id="p-${k}" aria-labelled
 <details><summary>Can I change or stop a subscription?</summary><p>Yes. Choose every 2, 4 or 6 weeks, and skip or cancel any time.</p></details>
 <details><summary>What if I don't like it?</summary><p>Tell us within 30 days and we'll swap it for another coffee.</p></details></section>
 <section class="end"><h2>Better beans, from your next cup</h2><p>15% off your first order.</p><a class="cta" href="#buy">Choose your House Blend</a></section>
-<footer><b>Low Tide</b><nav aria-label="Footer"><a href="#buy">House Blend</a><a href="#story">Our blend</a><a href="#brew">Brew guide</a><a href="#range">Pods and Taster Pack</a><a href="#reviews">Reviews</a><a href="#faq">Questions</a></nav>
+<footer><b>Low Tide</b><nav aria-label="Footer"><a href="#buy">House Blend</a><a href="#brew">Brew guide</a><a href="#story">Our blend</a><a href="#range">Pods and Taster Pack</a><a href="#reviews">Reviews</a><a href="#faq">Questions</a></nav>
 <p class="credit">Coffee cherries photo by <a href="https://commons.wikimedia.org/wiki/File:Hands-that-are-picking-coffee-beans-from-coffee-tree.jpg">Saddymonster</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and roaster photo by <a href="https://commons.wikimedia.org/wiki/File:Beans_Dropping_from_a_Coffee_Roaster.JPG">Jkafader</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), both cropped and brightened. Videos from <a href="https://mixkit.co/">Mixkit</a>.</p></footer>`;
 writeFileSync(new URL('../landing-page/index.html', import.meta.url), `<!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>House Blend beans | Low Tide Coffee (example page)</title><meta name="description" content="An example product page for House Blend beans.">
-<link rel="stylesheet" href="../assets/lowtide.css"><link rel="stylesheet" href="landing-page.css"></head><body>
+<link rel="stylesheet" href="${fresh('../assets/lowtide.css')}"><link rel="stylesheet" href="${fresh('landing-page.css')}"></head><body>
 <div class="review"><p><b>Example page.</b> Low Tide is made up, so the photos, prices, reviews and coffee details are examples.</p><div><a href="../competitors/index.html">Competitors</a><a href="../deck/index.html#10">Deck</a></div></div>
 <main>${page}</main>
 <div class="sticky"><div><span>House Blend<small id="pick">250g, ${money(PRICE[250] * (1 - E.firstOrderDiscount))}</small></span><a href="#buy">Add to cart</a></div></div>
 <dialog id="cart" aria-labelledby="cartH"><div class="cartTop"><h2 id="cartH">Your cart</h2><button id="cartX" aria-label="Close cart">✕</button></div><div id="items"></div><p id="free"></p><i class="bar"><u id="freeBar"></u></i><p class="tot"><span>Total before delivery</span><b id="tot"></b></p><button id="checkout">Checkout</button><p id="msg" role="status"></p></dialog>
-<script>window.LP = ${JSON.stringify({price: PRICE, once: E.firstOrderDiscount, sub: E.subscriberDiscount, dose: 18, free: 70})}</script><script src="landing-page.js"></script></body></html>`);
+<script>window.LP = ${JSON.stringify({price: PRICE, once: E.firstOrderDiscount, sub: E.subscriberDiscount, dose: 18, free: 70})}</script><script src="${fresh('landing-page.js')}"></script></body></html>`);
 console.log('landing page built');
