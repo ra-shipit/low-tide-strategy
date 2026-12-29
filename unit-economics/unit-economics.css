@@ -1,0 +1,16 @@
+main{max-width:1180px;margin:0 auto;padding:40px 30px 90px}
+h1{font-size:60px;margin:40px 0 18px}h2{font-size:36px;margin-bottom:18px}h3{font-size:22px;margin:30px 0 10px;letter-spacing:-.018em}
+section{margin-top:74px}p,li{font-size:17px;max-width:820px}.lede{font-size:20px;color:var(--muted)}.fine{font-size:15px;color:var(--muted);margin-top:12px}section>p+.scroll{margin-top:18px}.scroll+p{margin-top:16px}
+ul,ol{padding-left:22px;margin-top:16px}li+li{margin-top:9px}
+.est{font:600 11px var(--body);color:var(--on-acid);background:var(--acid);border-radius:100px;padding:1px 6px;margin-left:3px;vertical-align:2px;white-space:nowrap}
+.scroll{overflow-x:auto}th{font-size:14px;font-weight:600;color:var(--muted);padding:0 18px 9px 0;border-bottom:1px solid var(--quiet);vertical-align:bottom}td{font-size:16px;padding:11px 18px 11px 0;border-bottom:1px solid var(--line)}.r{text-align:right}td:last-child,th:last-child{padding-right:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.calc{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;background:var(--panel);border-radius:26px;padding:34px}
+.controls{display:grid;gap:22px;align-content:start}label span{display:flex;justify-content:space-between;font-size:16px;margin-bottom:8px}output{font-weight:700}input[type=range]{width:100%;height:28px;accent-color:var(--acid);cursor:pointer}
+.say{font-size:22px;font-weight:600;margin-bottom:20px}dl div{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid var(--line)}dt{font-size:16px;color:var(--muted)}dd{font-size:18px;font-weight:700;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:760px){main{padding:26px 18px 60px}h1{font-size:40px}h2{font-size:29px}section{margin-top:54px}.two,.calc{grid-template-columns:minmax(0,1fr);gap:28px}.calc{padding:22px 18px}
+thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--quiet)}td{display:flex;justify-content:space-between;gap:18px;padding:5px 0;border:0;text-align:right}td:first-child{text-align:left;font-size:17px}td:first-child:before{content:none}td:empty{display:none}td .est{align-self:center}td:before{content:attr(data-l);color:var(--muted);text-align:left}dl div{gap:16px}}
+@media print{.calc{display:none}}
+
+/* A line above each section, brighter than the table lines, so long pages are easy to scan */
+main>section{border-top:1px solid #50505E;margin-top:clamp(48px,5vw,68px);padding-top:clamp(36px,4vw,52px)}

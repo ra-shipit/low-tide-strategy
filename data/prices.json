@@ -1,0 +1,11 @@
+{"read":"27 December 2026","note":"Read from public web pages. Prices are the regular one-off price, before delivery. A pack size is only used when the page showed it.",
+"rows":[
+{"brand":"Market Lane","product":"Seasonal Blend","price":24.00,"grams":250,"basis":"confirmed","detail":"250g price shown on the page","url":"https://marketlane.com.au/"},
+{"brand":"Pablo & Rusty's","product":"Porter St","price":20.70,"grams":250,"basis":"confirmed","detail":"Regular price. $18.63 in the Boxing Day sale (10% off)","url":"https://pabloandrustys.com.au/"},
+{"brand":"Toby's Estate","product":"Woolloomooloo","price":18.00,"grams":200,"basis":"matched","detail":"Lowest price matched to the smallest pack, 200g","url":"https://www.tobysestate.com.au/woolloomooloo/"},
+{"brand":"Single O","product":"Reservoir","price":22.00,"grams":250,"basis":"matched","detail":"Lowest price matched to the smallest pack, 250g","url":"https://singleo.com.au/"}],
+"notComparable":[
+{"brand":"Seven Seeds","product":"Golden Gate","shown":"From $21.00","url":"https://sevenseeds.com.au/"},
+{"brand":"Five Senses","product":"Dark Horse","shown":"$19.00","url":"https://fivesenses.com.au/"},
+{"brand":"ST. ALi","product":"Nutcracker Christmas Blend","shown":"From $32.00","url":"https://stali.com.au/"}],
+"freeDelivery":[{"brand":"Market Lane","over":60},{"brand":"Seven Seeds","over":60},{"brand":"ST. ALi","over":119}]}

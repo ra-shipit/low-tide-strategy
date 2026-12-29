@@ -1,0 +1,26 @@
+{
+  "source": "Performance Director Test (PDF). Page numbers refer to that document.",
+  "months": ["Month 1", "Month 2", "Month 3"],
+  "store": {
+    "page": "1-2",
+    "revenue": [480000, 465000, 441000],
+    "orders": [7500, 7500, 7350],
+    "newOrders": [2900, 2750, 2500],
+    "sessions": [300000, 326000, 350000],
+    "conversionRate": [0.025, 0.023, 0.021],
+    "adSpend": [110000, 125000, 140000]
+  },
+  "campaigns": {
+    "page": "2",
+    "rows": [
+      {"id": "prospecting", "name": "Meta prospecting", "m1Spend": 60000, "m1Roas": 2.1, "m3Spend": 62000, "m3Roas": 1.6},
+      {"id": "retargeting", "name": "Meta retargeting", "m1Spend": 16000, "m1Roas": 6.0, "m3Spend": 28000, "m3Roas": 5.2},
+      {"id": "brand", "name": "Google brand search", "m1Spend": 8000, "m1Roas": 11.0, "m3Spend": 14000, "m3Roas": 9.0},
+      {"id": "pmax", "name": "Google Performance Max (brand terms not excluded)", "m1Spend": 18000, "m1Roas": 4.4, "m3Spend": 26000, "m3Roas": 4.0},
+      {"id": "tiktok", "name": "TikTok", "m1Spend": 8000, "m1Roas": 1.1, "m3Spend": 10000, "m3Roas": 0.9}
+    ]
+  },
+  "economics": {"page": "1", "contributionMargin": 0.5, "ordersIn90Days": 1.5, "newCustomerOrderValue": 58, "goalRevenue": 700000, "goalMonths": 6, "firstOrderDiscount": 0.15, "subscriberDiscount": 0.10, "tasterPackPrice": 39},
+  "context": {"page": "2", "liveProspectingAds": 6, "topAdSpendShare": 0.58, "topAdWeeks": 11, "topAdHookRate": [0.31, 0.22], "mobileSessionShare": 0.82, "mobileCvr": 0.017, "desktopCvr": 0.039, "klaviyoProfiles": 85000, "klaviyoRevenueShare": 0.18, "subscriptionOrderShare": 0.14},
+  "landingPageTest": {"page": "3-4", "days": 9, "control": {"sessions": 12400, "orders": 248, "aov": 62}, "variant": {"sessions": 12350, "orders": 284, "aov": 56}}
+}

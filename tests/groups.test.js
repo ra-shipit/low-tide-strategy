@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {GROUPS, push} from '../data/groups.js';
+import {wins} from '../data/model.js';
+const at = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8'), b = JSON.parse(at('data/brief.json')), P = push(b);
+test('the groups cover the whole list once', () => assert.equal(P.size, b.context.klaviyoProfiles));
+test('the group estimates match wherever they are quoted', () => { const k = v => '$' + Math.round(v / 1000) + 'k', a = k(P.low.revenue), z = k(P.good.revenue); assert.deepEqual([a, z], ['$20k', '$41k']); assert.ok(at('flows/index.html').includes(a) && at('flows/index.html').includes(z)); assert.ok(at('deck/index.html').includes(`${a} to ${z} in extra sales`)); assert.ok(at('docs/assumptions.md').includes(`${a} to ${z} in extra sales`)); });
+test('past customers cover the orders lost from cutting ads, even on the cautious view', () => assert.ok(P.low.past > wins(b).existingLost));
+test('regulars never get a discount', () => assert.match(GROUPS[0].offer, /^No discount/));
+test('the team message and founder reply speak as a team', () => { const h = at('responses/index.html'), cut = (a, z) => h.slice(h.indexOf(`id="${a}"`), h.indexOf(`id="${z}"`)).replace(/<[^>]+>/g, ' '); assert.doesNotMatch(cut('team', 'situations'), /\b(I|I'd|I'll|I'm|me|my)\b/i); });
+test('the bundle offer waits for the bundle', () => { assert.match(GROUPS.find(g => g.id === 'once').when, /Week 3, once the bundle is live/); assert.match(at('responses/index.html'), /First bundle, and an add-on in the cart<\/td><td><b>Wed, week 3/); });

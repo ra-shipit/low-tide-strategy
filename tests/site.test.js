@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, readdirSync} from 'node:fs';
+import {PAGES} from '../build/side.mjs';
+import {PLAN, diagnose, project} from '../data/model.js';
+const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ids = PAGES.flatMap(([, l]) => l.map(x => x[0]));
+const home = read('index.html');
+test('the menu lists every page folder', () => { const dirs = readdirSync(new URL('..', import.meta.url), {withFileTypes: true}).filter(d => d.isDirectory()).map(d => d.name).filter(n => { try { read(n + '/index.html'); return true; } catch { return false; } }); assert.deepEqual(dirs.sort(), [...ids].sort()); });
+for (const id of ids.filter(i => i !== 'landing-page')) test(`${id} has the menu, and its section links work`, () => { const h = read(id + '/index.html'), side = h.match(/<div class="side"[\s\S]*?<\/div><\/div>/)[0]; assert.equal((side.match(/aria-current="page"/g) || []).length, 1); assert.match(side, new RegExp(`href="../${id}/index.html" aria-current`)); for (const [, a] of h.matchAll(/<a href="#([^"]+)"/g)) assert.ok(h.includes(` id="${a}"`) || (id === 'deck' && h.includes(` id="s${a}"`)), `${id} #${a}`); });
+test('the front page links to every page', () => { for (const id of ids) assert.ok(home.split('</div></div>').slice(1).join('').includes(`href="${id}/index.html`), id); });
+test('front page numbers match the model', () => { const b = JSON.parse(read('data/brief.json')), d = diagnose(b), k = v => '$' + Math.round(v / 1000) + 'k'; for (const s of ['$130k to $80.5k', '$' + d.months[2].ncac.toFixed(2), '$' + d.value90.toFixed(2), k(PLAN.budget.reduce((t, x) => t + x.spend, 0)), k(project(b, PLAN.scenarios.base)[5].revenue), 'we reach $700k in month ten']) assert.ok(home.includes(s), s); assert.doesNotMatch(home, /[\u2013\u2014]/i); });
+test('the sample message uses the brief figures, and says what is not live', () => { const h = read('claude-code/index.html'), b = JSON.parse(read('data/brief.json')), [, , Z] = diagnose(b).months; for (const s of ['$80.5k', '$' + Z.ncac.toFixed(2), '>What happened<', '>Why<', "What we're doing about it", 'fell 25%', '$26k of the extra $30k', '22% of people', 'down from 31%', '2.1%, down from 2.3%', "This isn't connected to live accounts", 'Sample Monday message']) assert.ok(h.includes(s), s); assert.doesNotMatch(h, /[\u2013\u2014]|hours a week|undefined|NaN/i); });

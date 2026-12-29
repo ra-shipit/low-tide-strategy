@@ -1,0 +1,13 @@
+/* Low Tide's own look. Only for things a coffee customer would see: ads and the landing page. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap');
+:root{
+  --ink:#0E2B2A; --ink-2:#48605D; --foam:#F4F7F5; --white:#fff; --line:#CDD8D4; --shallow:#E1EBE7;
+  --deep:#0F3A38; --kelp:#00856A; --buoy:#D9531E; --sky:#4A6FC4; --drift:#A3B1AC;
+  --buoy-text:#A83B0F; --kelp-text:#00664F;
+  --display:'Bricolage Grotesque','Avenir Next',Arial,sans-serif; --body:'Figtree','Avenir Next',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--foam);line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+a{color:var(--kelp-text)} table{border-collapse:collapse;width:100%} th,td{text-align:left;vertical-align:top}
+.num{font-variant-numeric:tabular-nums} :focus-visible{outline:3px solid var(--sky);outline-offset:2px}

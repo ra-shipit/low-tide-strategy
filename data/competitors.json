@@ -1,0 +1,198 @@
+{
+ "read": "27 December 2026",
+ "note": "One product page per brand, opened once at phone size. A feature counts only if we saw it on that page.",
+ "features": [
+  [
+   "taste",
+   "Taste notes near the name"
+  ],
+  [
+   "grind",
+   "Choose the grind"
+  ],
+  [
+   "subscribe",
+   "Subscribe option on the page"
+  ],
+  [
+   "reviews",
+   "Customer reviews"
+  ],
+  [
+   "recipe",
+   "Brewing recipe with amounts"
+  ],
+  [
+   "delivery",
+   "Delivery cost in dollars beside the buy button"
+  ],
+  [
+   "clear",
+   "Nothing covering the page on arrival"
+  ]
+ ],
+ "brands": [
+  {
+   "name": "Market Lane",
+   "page": "Seasonal Blend",
+   "sells": "beans",
+   "url": "https://marketlane.com.au/collections/frontpage/products/seasonal-blend",
+   "freeOver": 60,
+   "has": [
+    "taste",
+    "grind"
+   ]
+  },
+  {
+   "name": "Pablo & Rusty's",
+   "page": "Porter St",
+   "sells": "beans",
+   "url": "https://pabloandrustys.com.au/products/porter-st",
+   "freeOver": null,
+   "has": [
+    "taste",
+    "grind",
+    "subscribe",
+    "reviews",
+    "recipe"
+   ]
+  },
+  {
+   "name": "Toby's Estate",
+   "page": "Woolloomooloo",
+   "sells": "beans",
+   "url": "https://www.tobysestate.com.au/woolloomooloo/",
+   "freeOver": 70,
+   "has": [
+    "taste",
+    "grind",
+    "subscribe",
+    "reviews",
+    "clear"
+   ]
+  },
+  {
+   "name": "Single O",
+   "page": "Sugarplum",
+   "sells": "beans",
+   "url": "https://singleo.com.au/products/sugarplum-seasonal-blend",
+   "freeOver": null,
+   "has": [
+    "taste",
+    "grind",
+    "clear"
+   ]
+  },
+  {
+   "name": "ST. ALi",
+   "page": "Nutcracker",
+   "sells": "beans",
+   "url": "https://stali.com.au/products/nutcracker-christmas-espresso-blend",
+   "freeOver": 119,
+   "has": [
+    "taste",
+    "grind",
+    "reviews",
+    "recipe",
+    "clear"
+   ]
+  },
+  {
+   "name": "Campos",
+   "page": "Superior",
+   "sells": "beans",
+   "url": "https://www.camposcoffee.com/product/SUPERIOR%201kg%20BN/01t5j0000057SQ6AAM",
+   "freeOver": 70,
+   "has": [
+    "taste",
+    "grind",
+    "subscribe",
+    "recipe"
+   ]
+  },
+  {
+   "name": "Pod & Parcel",
+   "page": "Sample Pack",
+   "sells": "pods",
+   "url": "https://au.podandparcel.com/products/sampler-gift-pack",
+   "freeOver": 75,
+   "has": [
+    "subscribe",
+    "reviews",
+    "clear"
+   ]
+  },
+  {
+   "name": "Tripod",
+   "page": "Blue Swell",
+   "sells": "pods",
+   "url": "https://www.tripodcoffee.com.au/products/blue-swell-sustainable-nespresso-compatible-coffee-pods",
+   "freeOver": 65,
+   "has": [
+    "taste",
+    "subscribe",
+    "reviews",
+    "clear"
+   ]
+  }
+ ],
+ "adsNote": "Read from Meta's public Ad Library, Australia, active ads, by exact phrase. Library IDs are kept so anyone can check.",
+ "ads": [
+  {
+   "brand": "KUKI Coffee",
+   "since": "24 April 2026",
+   "id": "3120682328134310",
+   "idea": "Coffee made for people with one machine at home",
+   "offer": "Sample pack of three blends with a brew guide"
+  },
+  {
+   "brand": "Urban Brew",
+   "since": "21 October 2026",
+   "id": "2806839480265005",
+   "idea": "Friends don't let friends drink supermarket coffee",
+   "offer": "Half-price bean bundle, $54"
+  },
+  {
+   "brand": "Urban Brew pods",
+   "since": "31 October 2026",
+   "id": "2358584948288924",
+   "idea": "The founder speaks to pod machine owners",
+   "offer": "100 pods for $59"
+  },
+  {
+   "brand": "Vittoria",
+   "since": "16 April 2026",
+   "id": "1957201741850113",
+   "idea": "Coffee served in restaurants and hotels",
+   "offer": "Up to 25% off"
+  },
+  {
+   "brand": "Merlo",
+   "since": "22 June 2026",
+   "id": "1280872217201055",
+   "idea": "A flexible subscription you can pause",
+   "offer": "5% off for subscribing"
+  },
+  {
+   "brand": "Market Lane",
+   "since": "30 March 2026",
+   "id": "953648817158755",
+   "idea": "A different coffee every fortnight",
+   "offer": "Free delivery on subscriptions"
+  },
+  {
+   "brand": "Nespresso",
+   "since": "30 November 2026",
+   "id": "1858609291827900",
+   "idea": "Get the machine with your coffee plan",
+   "offer": "$0 machine on a 12-month plan"
+  },
+  {
+   "brand": "ST. ALi",
+   "since": "17 December 2026",
+   "id": "1174632065423771",
+   "idea": "Limited releases and collaborations",
+   "offer": "None shown"
+  }
+ ]
+}

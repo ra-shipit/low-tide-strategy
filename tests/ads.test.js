@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {ADS, IDEAS, TEST} from '../data/concepts.js';
+import {PLAN} from '../data/model.js';
+const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const html = read('ads/index.html'), deck = read('deck/index.html'), page = read('landing-page/index.html');
+const words = a => JSON.stringify([a.text, a.line, a.head, a.desc, a.cards, a.shots]);
+test('test budget and target match the plan', () => { assert.ok(JSON.stringify(PLAN).includes('"adSet":"Two new concepts a week","spend":' + TEST.monthly)); assert.equal(TEST.target, PLAN.scenarios.base.ncac[0]); assert.equal(TEST.concepts, 8); assert.equal(TEST.each, 1500); assert.equal(TEST.customers, 31); assert.equal(TEST.early, 300); assert.equal(TEST.minDays, 3); assert.equal(Math.floor(TEST.early / TEST.target), 6); assert.equal(Math.round(1 / Math.exp(-TEST.early / TEST.target) / 100) * 100, 500); });
+test('ad text fits what people see in the feed', () => { for (const a of ADS) { assert.ok(a.text[0].length <= 125, a.id + ' opening line ' + a.text[0].length); for (const h of [a.head, ...(a.cards || []).map(c => c.head)].filter(Boolean)) assert.ok(h.length <= 40, h); if (a.desc) assert.ok(a.desc.length <= 27, a.desc); assert.ok(a.check && a.job); } });
+test('the picture and the text do different jobs', () => { for (const a of ADS) { const l = (a.line || [a.cards?.[0].big || '']).join(' '); if (l) { assert.ok(!a.text[0].startsWith(l), a.id); assert.notEqual(a.head, l); } } });
+test('two ads launch at a time, and no two share an idea, angle and format', () => { const by = {}; for (const a of ADS.filter(a => a.test)) (by[a.live] ||= []).push(a); assert.deepEqual(Object.values(by).map(x => x.length), [2, 2, 2, 2]); const keys = IDEAS.flatMap(i => i.ads.map(a => [i.id, a.angle, a.format].join())); assert.equal(new Set(keys).size, 10); assert.ok(new Set(ADS.map(a => a.format)).size >= 6); });
+test('deck and landing page use the lead ads', () => { for (const id of ['notyou', 'themselves']) { const a = ADS.find(x => x.id === id); assert.ok(deck.includes(a.line.join(' ')), id); } assert.ok(page.includes("<h1>It's not you. It's the beans.</h1>")); });
+test('product details match the landing page', () => { for (const s of ['15% off your first order', '$39', 'roast date', '$1.44', 'About 13 double shots', '30 days', '9.90', '66']) assert.ok(page.includes(s), s); });
+test('no claims we cannot back', () => { for (const a of ADS) assert.doesNotMatch(words(a), /nespresso|compatible|landfill|award|best coffee|#1/i, a.id); assert.match(html, /Example review/); assert.match(html, /Low Tide is made up/); assert.doesNotMatch(html, /[–—]/); });

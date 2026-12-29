@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {ADS} from '../data/concepts.js';
+import {BRIEFS as B, filesFor} from '../data/briefs.js';
+const html = readFileSync(new URL('../briefs/index.html', import.meta.url), 'utf8');
+const day = s => { const m = s.match(/(\w{3}), week (\d)/); return m[2] * 7 + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(m[1]); };
+test('every ad has a brief, and every brief has an ad', () => assert.deepEqual(Object.keys(B).sort(), ADS.map(a => a.id).sort()));
+test('no brief has a gap', () => { for (const [id, b] of Object.entries(B)) for (const k of ['code', 'who', 'draft', 'final', 'files', 'one', 'must', 'not', 'asset', 'ask', 'no', 'due']) assert.ok(b[k]?.length, `${id} is missing ${k}`); assert.doesNotMatch(html, /undefined|TBC|TODO|\[object/); });
+test('dates run in order', () => { for (const a of ADS) { const b = B[a.id], live = b.live || a.live; assert.ok(day(b.draft) < day(b.final) && day(b.final) < day(live), a.id); if (b.film) assert.ok(day(b.film) < day(b.draft), a.id); if (/week/.test(b.due)) assert.ok(day(b.due) < day(b.draft), a.id + ' answer comes too late'); } });
+test('file names are unique and use a size Meta accepts', () => { const f = ADS.flatMap(a => filesFor(a, B[a.id])); assert.equal(new Set(f.map(x => x.name)).size, f.length); assert.ok(html.includes(`${f.length} files in all`)); for (const a of ADS.filter(a => a.cards)) assert.ok(filesFor(a, B[a.id]).every(x => x.size.ratio === '1:1') && filesFor(a, B[a.id]).length === a.cards.length, a.id); });
+test('the words match the ads page', () => { for (const a of ADS) { for (const s of a.shots || []) assert.ok(html.includes(s.cap), s.cap); for (const c of a.cards || []) assert.ok(html.includes(c.big), c.big); if (!a.quote) assert.ok(html.includes(a.text[0].replace(/"/g, '&quot;')), a.id); } });
+test('the example review is never briefed as real', () => { assert.doesNotMatch(html, /Dan, NSW|It was the beans/); assert.match(html, /"Dan" is made up/); });
+test('no email addresses, no dashes', () => assert.doesNotMatch(html, /@gmail|[–—]/i));

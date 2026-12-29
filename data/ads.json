@@ -1,0 +1,8 @@
+{"note":"Only Ad 1 is from the brief. The other five are sample data, made up to show how the view works. Their spend shares add up to the 42% left over.",
+"rows":[
+{"name":"Ad 1","label":"The top spender","real":true,"share":0.58,"weeks":11,"start":0.31,"now":0.22,"product":"Not stated"},
+{"name":"Ad 2","label":"Beans, taste test","real":false,"share":0.14,"weeks":7,"start":0.29,"now":0.24,"product":"Beans"},
+{"name":"Ad 3","label":"Pods, morning rush","real":false,"share":0.11,"weeks":5,"start":0.27,"now":0.26,"product":"Pods"},
+{"name":"Ad 4","label":"Beans, roast date","real":false,"share":0.08,"weeks":3,"start":0.33,"now":0.32,"product":"Beans"},
+{"name":"Ad 5","label":"Pods, less waste","real":false,"share":0.05,"weeks":2,"start":0.30,"now":0.31,"product":"Pods"},
+{"name":"Ad 6","label":"Taster Pack, first box","real":false,"share":0.04,"weeks":6,"start":0.25,"now":0.18,"product":"Taster Pack"}]}
