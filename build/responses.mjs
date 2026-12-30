@@ -42,7 +42,7 @@ ${asks}
 const reply = `<p>Hey,</p>
 <p>You're right to ask. It isn't fine, and fixing it is our job now. Monthly sales have dropped from ${k(S.revenue[0])} to ${k(S.revenue[2])} while ad spend went up.</p>
 <p>We wouldn't go to $200k next month. Retargeting and brand search look great because they mostly reach people who already know you. That ${k(cap('m3Spend'))} was ${k(cap('m1Spend'))} two months ago, and new customer orders still fell.</p>
-<p>The real problem: each new customer costs $${Math.round(cost)} and gives back ${c(line)} in 90 days. Spending more now means losing more.</p>
+<p>The real problem: each new customer costs $${Math.round(cost)} and gives back ${c(line)} profit in 90 days. Spending more now means losing more.</p>
 <p>So next month we cut to ${k(total)} and put more of it into winning new customers. We'll launch stronger ads, build a higher-converting product page, fix buying on phones, and rebuild your email flows around each customer group.</p>
 <p>Once a new customer costs ${c(line)} or less, we add up to $20k a month. Our target is ${k(base[5].spend)} by month six, with sales near ${k(base[5].revenue)} and profit after ads up from ${k1(d.months[2].contributionAfterAds)} to about ${k(base[5].contributionAfterAds)}. That's short of your $700k goal, and we'd rather say so now. At that pace, you'd reach it in month ten, spending your $200k.</p>
 <p>We'll walk you through it tomorrow, then update you every Monday, good news or bad.</p>
